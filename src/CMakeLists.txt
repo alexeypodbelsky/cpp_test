@@ -2,7 +2,10 @@
 # Создаём исполняемый таргет на основе одного main.cpp файла и подключаем к нему нашу библиотеку
 #
 set (target ${PROJECT_NAME})
-add_executable(${target} "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
+add_executable(${target} 
+    "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/config_data.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/config.cpp")
 
 # Линкуем к ней нашу библиотеку
 target_link_libraries(${target} PRIVATE ${target_impl})
